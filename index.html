@@ -157,6 +157,19 @@
         font-size: .95rem;
       }
       .note-box.show { display: block; }
+      .hint-box { display: none; background: var(--warn-bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-size: .95rem; }
+      .hint-box.show { display: block; }
+      .hint-box strong { color: var(--plum); display: block; margin-bottom: 4px; }
+      .hint-box ul { margin: 4px 0 0; padding-left: 20px; }
+      .retry-reminder { display: none; background: var(--bad-bg); border: 2px solid var(--bad); border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-size: .95rem; font-weight: 700; }
+      .retry-reminder.show { display: block; }
+      .answer-box { display: none; background: var(--ok-bg); border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-size: .95rem; }
+      .answer-box.show { display: block; }
+      .answer-box strong { color: var(--ok); display: block; margin-bottom: 4px; }
+      .selfcheck { display: none; background: var(--warn-bg); border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-size: .95rem; }
+      .selfcheck.show { display: block; }
+      .selfcheck strong { color: var(--plum); display: block; margin-bottom: 4px; }
+      .selfcheck ul { margin: 4px 0 0; padding-left: 20px; }
 
       /* ---------- HĐ4 blanks ---------- */
       .passage { font-size: 1.04rem; line-height: 2.25; margin: 0 0 8px; }
@@ -355,7 +368,7 @@
         <h2>HĐ4 — Điền số liệu còn thiếu <span class="lo">LO1 · LO2 · LO6 · LO7 · LO8 · khoảng 10 phút</span></h2>
         <div class="debai">
           <strong>Đề bài</strong>
-          <p>Điền từ hoặc số còn thiếu vào 8 chỗ trống [1]–[8] trong 2 đoạn văn dưới đây. Mỗi chỗ trống chỉ có một đáp án đúng theo bài giảng.</p>
+          <p>Hãy điền từ hoặc số còn thiếu vào 8 chỗ trống [1]–[8] trong 2 đoạn văn dưới đây. Mỗi chỗ trống chỉ có một đáp án đúng theo bài giảng.</p>
         </div>
 
         <p class="passage"><span class="ptitle">Đoạn A — Thành phần thuốc phiện và độc tính tương đối.</span>
@@ -385,6 +398,8 @@
           <button type="button" id="hd4-reset" class="ghost">Làm lại</button>
         </div>
         <p class="score-line" id="hd4-score" role="status"></p>
+        <div class="hint-box" id="hd4HintBox" role="status"></div>
+        <div class="retry-reminder" id="hd4Reminder" role="status">Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành nhiệm vụ Post-test của mình, vì vậy hãy tập trung làm bài.</div>
         <div class="note-box" id="hd4-note">Lưu ý hay nhầm: hàm lượng morphin 4–21% là khoảng rộng nhất trong các alkaloid của thuốc phiện; độc tính tương đối lấy morphin làm chuẩn bằng 1 (heroin 5, codein 0,25); ba liều độc 2–3 mg (aconitin), 100 mg (atropin), 0,5 g (cocain) — học theo cặp “chất độc – liều độc”, chú ý đổi đơn vị mg/g khi so sánh.</div>
       </section>
 
@@ -393,16 +408,25 @@
         <h2>HĐ5 — Nối đúng cặp <span class="lo">LO2 · LO4 · LO6 · LO7 · LO8 · khoảng 10 phút</span></h2>
         <div class="debai">
           <strong>Đề bài</strong>
-          <p>Chạm vào một ý ở Cột A rồi chạm vào ý đúng ở Cột B để nối. Mỗi phần có 8 ý ở Cột B nhưng chỉ 6 ý được dùng đến — 2 ý còn lại là “bẫy”, đều là nội dung thật trong bài giảng nhưng thuộc đối tượng khác.</p>
+          <p>Hãy nối mỗi ý ở Cột A với ý đúng ở Cột B: chạm vào một ý ở Cột A rồi chạm vào ý đúng ở Cột B để nối. Mỗi phần có 8 ý ở Cột B nhưng chỉ 6 ý được dùng đến — 2 ý còn lại là “bẫy”, đều là nội dung thật trong bài giảng nhưng thuộc đối tượng khác.</p>
         </div>
 
         <h3 class="part-title">Phần A — Nối triệu chứng với nhóm chất độc</h3>
         <div class="match-grid" id="matchA"></div>
         <p class="match-status" id="statusA" role="status"></p>
+        <div class="hint-box" id="hintBoxA" role="status"></div>
+        <div class="answer-box" id="answerBoxA" role="status"></div>
 
         <h3 class="part-title">Phần B — Nối tình huống ngộ độc với xử trí</h3>
         <div class="match-grid" id="matchB"></div>
         <p class="match-status" id="statusB" role="status"></p>
+        <div class="hint-box" id="hintBoxB" role="status"></div>
+        <div class="answer-box" id="answerBoxB" role="status"></div>
+
+        <div class="retry-reminder" id="hd5Reminder" role="status">Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành nhiệm vụ Post-test của mình, vì vậy hãy tập trung làm bài.</div>
+        <div class="btn-row">
+          <button type="button" id="hd5-reset" class="ghost">Làm lại</button>
+        </div>
 
         <div class="match-done" id="hd5-done">
           <strong>Bạn đã nối đúng 12/12 cặp.</strong><br>
@@ -415,7 +439,7 @@
         <h2>HĐ6 — Ca trực cấp cứu: viết phương án <span class="lo">LO3 · LO4 · khoảng 15 phút</span></h2>
         <div class="debai">
           <strong>Đề bài</strong>
-          <p>Viết phương án (3–5 câu cho mỗi tình huống) thay vì chọn phương án có sẵn. Tình huống đều là giả định, không phải ca bệnh thật. Hai tình huống này khác với 3 tình huống đã dùng trong HĐ3 (ngộ độc morphin, uống nhầm rễ phụ tử, ăn quả Cà độc dược).</p>
+          <p>Hãy viết phương án (3–5 câu cho mỗi tình huống) thay vì chọn phương án có sẵn. Tình huống đều là giả định, không phải ca bệnh thật. Hai tình huống này khác với 3 tình huống đã dùng trong HĐ3 (ngộ độc morphin, uống nhầm rễ phụ tử, ăn quả Cà độc dược).</p>
         </div>
 
         <div class="case-box" data-case="1">
@@ -423,6 +447,14 @@
           <p class="story">Một người dùng heroin, sau liều cuối cùng 10 giờ xuất hiện chảy nước mũi, nước mắt, mồ hôi, ngứa, run.</p>
           <p class="asks">Hãy viết phương án (3–5 câu), trả lời: (a) đây là hội chứng gì; (b) diễn tiến tiếp theo ra sao (triệu chứng nặng dần, đạt đỉnh khi nào, biểu hiện ở đỉnh); (c) nêu hai nguyên tắc cai nghiện opioid và ví dụ thuốc cho từng nguyên tắc.</p>
           <textarea aria-label="Bài viết tình huống 1" placeholder="Viết phương án của bạn tại đây (3–5 câu)…"></textarea>
+          <div class="selfcheck" id="selfcheck1" role="status">
+            <strong>Tự kiểm tra lại bài viết của bạn</strong>
+            <ul>
+              <li>Đã nhận diện đúng hội chứng thiếu thuốc, với triệu chứng sớm 8–12 giờ sau liều cuối chưa?</li>
+              <li>Đã nêu đúng diễn tiến: triệu chứng nặng dần, thêm triệu chứng mới, đạt đỉnh sau 48–72 giờ với biểu hiện ở đỉnh chưa?</li>
+              <li>Đã nêu đúng hai nguyên tắc cai nghiện kèm ví dụ thuốc chưa?</li>
+            </ul>
+          </div>
           <div class="model">
             <div class="model-text">
               <strong>Đáp án mẫu</strong>
@@ -443,6 +475,14 @@
           <p class="story">Mẫu nước tiểu của một người nghi dùng heroin 3 ngày trước được gửi đến phòng xét nghiệm để định lượng morphin; yêu cầu phương pháp đặc hiệu với độ nhạy khoảng 10 µg.</p>
           <p class="asks">Hãy viết phương án (3–5 câu), trả lời: (a) chọn mẫu nào và vì sao; (b) chọn phương pháp định lượng nào, nêu nguyên tắc và số liệu; (c) vì sao không chọn phương pháp chiết đo quang.</p>
           <textarea aria-label="Bài viết tình huống 2" placeholder="Viết phương án của bạn tại đây (3–5 câu)…"></textarea>
+          <div class="selfcheck" id="selfcheck2" role="status">
+            <strong>Tự kiểm tra lại bài viết của bạn</strong>
+            <ul>
+              <li>Đã chọn đúng mẫu nước tiểu và nêu đúng lý do (mẫu thử tốt nhất; morphin lưu 2–4 ngày; khoảng 50% dạng tự do) chưa?</li>
+              <li>Đã chọn đúng phương pháp so màu, nêu đúng nguyên tắc, bước sóng 445 nm và độ nhạy khoảng 10 µg chưa?</li>
+              <li>Đã giải thích đúng vì sao không chọn phương pháp chiết đo quang (không đặc hiệu) chưa?</li>
+            </ul>
+          </div>
           <div class="model">
             <div class="model-text">
               <strong>Đáp án mẫu</strong>
@@ -457,6 +497,9 @@
             <p class="case-score">Điểm tự chấm tình huống 2: <span class="cs-val">0</span>/10</p>
           </div>
         </div>
+
+        <div class="hint-box" id="hd6HintBox" role="status"></div>
+        <div class="retry-reminder" id="hd6Reminder" role="status">Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành nhiệm vụ Post-test của mình, vì vậy hãy tập trung làm bài.</div>
 
         <div class="btn-row">
           <button type="button" id="hd6-reveal">Xem đáp án mẫu và tự chấm</button>
@@ -476,44 +519,82 @@
             .replace(/(\d)\.(\d)/g, "$1,$2");
         }
         var ANSWERS = {
-          "1": { accept: ["4-21%", "4%-21%", "4-21", "4 đến 21%"], show: "4–21%", hint: "Học lại mục 7.1.1 — thành phần của thuốc phiện." },
-          "2": { accept: ["0,7-3%", "0,7%-3%", "0,7-3", "0,7 đến 3%"], show: "0,7–3%", hint: "Học lại mục 7.1.1 — thành phần của thuốc phiện." },
-          "3": { accept: ["5", "5 lần"], show: "5", hint: "Học lại mục 7.1.2 — độc tính tương đối, lấy morphin làm chuẩn bằng 1." },
-          "4": { accept: ["0,25", "0.25"], show: "0,25", hint: "Học lại mục 7.1.2 — độc tính tương đối, lấy morphin làm chuẩn bằng 1." },
-          "5": { accept: ["9,5-10,5%", "9,5%-10,5%", "9,5-10,5"], show: "9,5–10,5%", hint: "Học lại mục 7.1.1 — thuốc phiện y tế." },
-          "6": { accept: ["2-3 mg", "2–3 mg", "2-3", "2-3mg"], show: "2–3 mg", hint: "Học lại mục 7.5 — aconitin." },
-          "7": { accept: ["100 mg", "100", "100mg"], show: "100 mg", hint: "Học lại mục 7.4 — atropin." },
-          "8": { accept: ["0,5 g", "0.5 g", "0,5g", "500 mg", "500mg"], show: "0,5 g", hint: "Học lại mục 7.3 — cocain." }
+          "1": { accept: ["4-21%", "4%-21%", "4-21", "4 đến 21%"], show: "4–21%", hint: "Ôn lại thành phần của thuốc phiện — hàm lượng morphin." },
+          "2": { accept: ["0,7-3%", "0,7%-3%", "0,7-3", "0,7 đến 3%"], show: "0,7–3%", hint: "Ôn lại thành phần của thuốc phiện — hàm lượng codein." },
+          "3": { accept: ["5", "5 lần"], show: "5", hint: "Ôn lại độc tính tương đối của heroin so với morphin." },
+          "4": { accept: ["0,25", "0.25"], show: "0,25", hint: "Ôn lại độc tính tương đối của codein so với morphin." },
+          "5": { accept: ["9,5-10,5%", "9,5%-10,5%", "9,5-10,5"], show: "9,5–10,5%", hint: "Ôn lại hàm lượng morphin trong thuốc phiện y tế." },
+          "6": { accept: ["2-3 mg", "2–3 mg", "2-3", "2-3mg"], show: "2–3 mg", hint: "Ôn lại liều độc của aconitin." },
+          "7": { accept: ["100 mg", "100", "100mg"], show: "100 mg", hint: "Ôn lại liều độc của atropin." },
+          "8": { accept: ["0,5 g", "0.5 g", "0,5g", "500 mg", "500mg"], show: "0,5 g", hint: "Ôn lại liều chết của cocain." }
         };
+        var hd4Attempt = 1;
+        var hd4RedoUsed = false;
+        var hd4ModelShown = false;
         Object.keys(ANSWERS).forEach(function (k) {
           ANSWERS[k].set = ANSWERS[k].accept.map(norm);
         });
         var scoreEl = document.getElementById("hd4-score");
         var noteEl = document.getElementById("hd4-note");
         document.getElementById("hd4-grade").addEventListener("click", function () {
+          if (hd4ModelShown) return;
           var score = 0;
+          var wrongHints = [];
+          var results = [];
           document.querySelectorAll("#hd4 .blank").forEach(function (b) {
             var info = ANSWERS[b.getAttribute("data-blank")];
             var input = b.querySelector("input");
-            var fb = b.querySelector(".fb");
             var ok = info.set.indexOf(norm(input.value)) !== -1 && input.value.trim() !== "";
             b.classList.toggle("ok", ok);
             b.classList.toggle("bad", !ok);
-            if (ok) {
-              score++;
-              fb.innerHTML = "✓ Đúng. Đáp án: <span class=\"ans\"></span>";
+            if (ok) score++;
+            else if (hd4Attempt === 1) wrongHints.push(info.hint);
+            results.push({ b: b, info: info, ok: ok });
+          });
+          /* strict rule: on a partially-correct attempt 1, correct blanks show marking only ("✓ Đúng.") — the answer value is an explanation and appears only on attempt 2 or a fully correct attempt 1 */
+          var showAnswers = (hd4Attempt === 2 || score === 8);
+          results.forEach(function (r) {
+            var fb = r.b.querySelector(".fb");
+            if (r.ok) {
+              if (showAnswers) {
+                fb.innerHTML = "✓ Đúng. Đáp án: <span class=\"ans\"></span>";
+                fb.querySelector(".ans").textContent = r.info.show;
+              } else {
+                fb.innerHTML = "✓ Đúng.";
+              }
+            } else if (hd4Attempt === 1) {
+              fb.innerHTML = "✗ Chưa đúng.";
             } else {
               fb.innerHTML = "✗ Chưa đúng. Đáp án đúng: <span class=\"ans\"></span><span class=\"hint\"></span>";
-              fb.querySelector(".hint").textContent = info.hint;
+              fb.querySelector(".ans").textContent = r.info.show;
+              fb.querySelector(".hint").textContent = r.info.hint;
             }
-            fb.querySelector(".ans").textContent = info.show;
             fb.classList.add("show");
           });
           scoreEl.textContent = "Kết quả HĐ4: bạn đúng " + score + "/8 chỗ trống (" + score + " điểm).";
           scoreEl.classList.add("show");
-          noteEl.classList.add("show");
+          if (score === 8) {
+            hd4ModelShown = true;
+            noteEl.classList.add("show");
+            document.getElementById("hd4-grade").disabled = true;
+          } else if (hd4Attempt === 1) {
+            hd4Attempt = 2;
+            var hb = document.getElementById("hd4HintBox");
+            hb.innerHTML = "<strong>Gợi ý ôn tập</strong><ul>" + wrongHints.map(function (h) { return "<li>" + h + "</li>"; }).join("") + "</ul>";
+            hb.classList.add("show");
+            document.getElementById("hd4Reminder").classList.add("show");
+          } else {
+            hd4ModelShown = true;
+            noteEl.classList.add("show");
+            document.getElementById("hd4HintBox").classList.remove("show");
+            document.getElementById("hd4Reminder").classList.remove("show");
+            document.getElementById("hd4-grade").disabled = true;
+            document.getElementById("hd4-reset").disabled = true;
+          }
         });
         document.getElementById("hd4-reset").addEventListener("click", function () {
+          if (hd4RedoUsed || hd4ModelShown) return;
+          hd4RedoUsed = true;
           document.querySelectorAll("#hd4 .blank").forEach(function (b) {
             b.classList.remove("ok", "bad");
             b.querySelector("input").value = "";
@@ -524,6 +605,11 @@
           scoreEl.classList.remove("show");
           scoreEl.textContent = "";
           noteEl.classList.remove("show");
+          document.getElementById("hd4HintBox").classList.remove("show");
+          document.getElementById("hd4HintBox").innerHTML = "";
+          document.getElementById("hd4Reminder").classList.remove("show");
+          this.disabled = true;
+          this.textContent = "Đã dùng 1 lần làm lại";
         });
       })();
 
@@ -533,12 +619,12 @@
           A: {
             grid: "matchA", status: "statusA",
             aItems: [
-              { id: "a1", text: "Co đồng tử, ức chế hô hấp, hạ thân nhiệt", to: "a", hint: "Gợi ý: bộ ba này thuộc phần tác động dược lý của opioid — xem lại mục 7.1." },
-              { id: "a2", text: "Giãn đồng tử, tim đập nhanh, tăng huyết áp, nhịp thở tăng", to: "b", hint: "Gợi ý: đây là biểu hiện kích thích thần kinh trung ương và giao cảm — xem lại mục 7.2–7.3." },
-              { id: "a3", text: "Niêm mạc khô, không nuốt được, không nói được; hoang tưởng, ảo giác", to: "c", hint: "Gợi ý: niêm mạc khô kèm rối loạn tâm thần là dấu hiệu điển hình của atropin — xem lại mục 7.4." },
-              { id: "a4", text: "Kim châm ở lưỡi lan ra họng, mặt; kiến bò ở tay, ngón chân", to: "d", hint: "Gợi ý: cảm giác kim châm và kiến bò là triệu chứng thần kinh đặc trưng của aconitin — xem lại mục 7.5." },
-              { id: "a5", text: "Chảy nước mũi, nước mắt, mồ hôi, ngứa, run (sau liều cuối 8–12 giờ)", to: "e", hint: "Gợi ý: các triệu chứng này xuất hiện sau liều cuối 8–12 giờ, khi cơ thể thiếu thuốc — xem lại mục 7.1." },
-              { id: "a6", text: "Buồn nôn, nôn, ngủ say, mất phản xạ mắt, nuốt", to: "f", hint: "Gợi ý: đây là biểu hiện của ngộ độc cấp, khác với tác động dược lý thông thường của opioid — xem lại mục 7.1." }
+              { id: "a1", text: "Co đồng tử, ức chế hô hấp, hạ thân nhiệt", to: "a", hint: "Ôn lại tác động dược lý của opioid — co đồng tử, ức chế hô hấp, hạ thân nhiệt." },
+              { id: "a2", text: "Giãn đồng tử, tim đập nhanh, tăng huyết áp, nhịp thở tăng", to: "b", hint: "Ôn lại triệu chứng của chất kích thích — cocain, amphetamin." },
+              { id: "a3", text: "Niêm mạc khô, không nuốt được, không nói được; hoang tưởng, ảo giác", to: "c", hint: "Ôn lại triệu chứng ngộ độc atropin — niêm mạc khô, hoang tưởng, ảo giác." },
+              { id: "a4", text: "Kim châm ở lưỡi lan ra họng, mặt; kiến bò ở tay, ngón chân", to: "d", hint: "Ôn lại triệu chứng ngộ độc aconitin — cảm giác kim châm ở lưỡi, kiến bò ở tay, ngón chân." },
+              { id: "a5", text: "Chảy nước mũi, nước mắt, mồ hôi, ngứa, run (sau liều cuối 8–12 giờ)", to: "e", hint: "Ôn lại hội chứng thiếu thuốc opioid — triệu chứng sớm sau liều cuối 8–12 giờ." },
+              { id: "a6", text: "Buồn nôn, nôn, ngủ say, mất phản xạ mắt, nuốt", to: "f", hint: "Ôn lại diễn tiến ngộ độc cấp opioid." }
             ],
             bItems: [
               { key: "d", text: "Aconitin" },
@@ -554,12 +640,12 @@
           B: {
             grid: "matchB", status: "statusB",
             aItems: [
-              { id: "b1", text: "Ngộ độc cấp morphin liều cao", to: "a", hint: "Gợi ý: xử trí ngộ độc cấp morphin dùng than hoạt hoặc tannin, uống KMnO₄ 2% — xem lại mục 7.1." },
-              { id: "b2", text: "Ngộ độc atropin", to: "b", hint: "Gợi ý: ngộ độc atropin rửa dạ dày bằng tannin 4% hoặc lugol, kèm barbiturat hay cloral hydrat — xem lại mục 7.4." },
-              { id: "b3", text: "Ngộ độc aconitin", to: "c", hint: "Gợi ý: ngộ độc aconitin dùng lugol, tannin, sưởi ấm và điều trị triệu chứng — xem lại mục 7.5." },
-              { id: "b4", text: "Ngộ độc amphetamin liều cao", to: "d", hint: "Gợi ý: ngộ độc amphetamin liều cao dùng barbiturat tác dụng kéo dài, theo dõi tim và huyết áp — xem lại mục 7.2." },
-              { id: "b5", text: "Cai nghiện opioid bằng chất cùng nhóm", to: "e", hint: "Gợi ý: nguyên tắc này dùng methadon giảm liều từ từ — xem lại mục 7.1." },
-              { id: "b6", text: "Cai nghiện opioid bằng chất đối kháng", to: "f", hint: "Gợi ý: nguyên tắc này dùng chất đối kháng opioid như naloxon hoặc naltrexon — xem lại mục 7.1." }
+              { id: "b1", text: "Ngộ độc cấp morphin liều cao", to: "a", hint: "Ôn lại xử trí ngộ độc cấp morphin." },
+              { id: "b2", text: "Ngộ độc atropin", to: "b", hint: "Ôn lại xử trí ngộ độc atropin." },
+              { id: "b3", text: "Ngộ độc aconitin", to: "c", hint: "Ôn lại xử trí ngộ độc aconitin." },
+              { id: "b4", text: "Ngộ độc amphetamin liều cao", to: "d", hint: "Ôn lại xử trí ngộ độc amphetamin liều cao." },
+              { id: "b5", text: "Cai nghiện opioid bằng chất cùng nhóm", to: "e", hint: "Ôn lại cai nghiện opioid bằng chất cùng nhóm — methadon." },
+              { id: "b6", text: "Cai nghiện opioid bằng chất đối kháng", to: "f", hint: "Ôn lại cai nghiện opioid bằng chất đối kháng." }
             ],
             bItems: [
               { key: "c", text: "Dung dịch lugol, tannin, sưởi ấm, điều trị triệu chứng" },
@@ -574,6 +660,9 @@
           }
         };
         var doneCount = { A: 0, B: 0 };
+        var hd5Attempt = 1;
+        var hd5RedoUsed = false;
+        var wrongTries = {};
 
         function checkAllDone() {
           if (doneCount.A === 6 && doneCount.B === 6) {
@@ -585,6 +674,8 @@
           var part = PARTS[pk];
           var grid = document.getElementById(part.grid);
           var status = document.getElementById(part.status);
+          var hintBox = document.getElementById("hintBox" + pk);
+          var answerBox = document.getElementById("answerBox" + pk);
           var sel = null; /* {side:'A'|'B', id} */
           var lockedA = {}, lockedB = {};
 
@@ -663,7 +754,20 @@
             } else {
               aBtns[aId].classList.add("wrong");
               bBtns[bKey].classList.add("wrong");
-              updateStatus(item.hint);
+              wrongTries[aId] = (wrongTries[aId] || 0) + 1;
+              if (hd5Attempt === 2 || wrongTries[aId] >= 2) {
+                var correctB = null;
+                part.bItems.forEach(function (bi) { if (bi.key === item.to) correctB = bi.text; });
+                answerBox.innerHTML = "<strong>Đáp án đúng</strong>" + item.text + " — " + correctB + ".";
+                answerBox.classList.add("show");
+                hintBox.classList.remove("show");
+                updateStatus("");
+              } else {
+                hintBox.innerHTML = "<strong>Gợi ý ôn tập</strong><ul><li>" + item.hint + "</li></ul>";
+                hintBox.classList.add("show");
+                document.getElementById("hd5Reminder").classList.add("show");
+                updateStatus("");
+              }
               setTimeout(function () {
                 aBtns[aId].classList.remove("wrong");
                 bBtns[bKey].classList.remove("wrong");
@@ -671,18 +775,53 @@
             }
           }
         });
+        document.getElementById("hd5-reset").addEventListener("click", function () {
+          if (hd5RedoUsed) return;
+          hd5RedoUsed = true;
+          hd5Attempt = 2;
+          ["A", "B"].forEach(function (pk) {
+            var hb = document.getElementById("hintBox" + pk);
+            var ab = document.getElementById("answerBox" + pk);
+            hb.classList.remove("show"); hb.innerHTML = "";
+            ab.classList.remove("show"); ab.innerHTML = "";
+          });
+          document.getElementById("hd5Reminder").classList.remove("show");
+          this.disabled = true;
+          this.textContent = "Đã dùng 1 lần làm lại";
+        });
       })();
 
       /* ================= HĐ6 ================= */
       (function () {
         var revealed = false;
+        var hd6Attempt = 1;
         document.getElementById("hd6-reveal").addEventListener("click", function () {
-          revealed = !revealed;
+          if (revealed) {
+            revealed = false;
+            document.querySelectorAll("#hd6 .model").forEach(function (m) {
+              m.classList.remove("show");
+            });
+            document.getElementById("hd6-total").classList.remove("show");
+            this.textContent = "Xem lại đáp án mẫu";
+            return;
+          }
+          if (hd6Attempt === 1) {
+            hd6Attempt = 2;
+            var hb = document.getElementById("hd6HintBox");
+            hb.innerHTML = "<strong>Gợi ý ôn tập</strong><ul><li>Ôn lại hội chứng thiếu thuốc của opioid.</li><li>Ôn lại định lượng morphin trong nước tiểu bằng phương pháp so màu.</li></ul>";
+            hb.classList.add("show");
+            document.getElementById("hd6Reminder").classList.add("show");
+            document.getElementById("selfcheck1").classList.add("show");
+            document.getElementById("selfcheck2").classList.add("show");
+            this.textContent = "Nộp bài lần 2 — xem đáp án mẫu";
+            return;
+          }
+          revealed = true;
           document.querySelectorAll("#hd6 .model").forEach(function (m) {
-            m.classList.toggle("show", revealed);
+            m.classList.add("show");
           });
-          document.getElementById("hd6-total").classList.toggle("show", revealed);
-          this.textContent = revealed ? "Ẩn đáp án mẫu" : "Xem đáp án mẫu và tự chấm";
+          document.getElementById("hd6-total").classList.add("show");
+          this.textContent = "Ẩn đáp án mẫu";
         });
         function refreshScores() {
           var total = 0;
