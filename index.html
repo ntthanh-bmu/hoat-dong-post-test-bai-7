@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Hoạt động Post-test Bài 7 Độc chất</title>
+    <style>
+      :root {
+        --bg: #f3eef8;
+        --bg-soft: #ece3f4;
+        --surface: #fdfbff;
+        --surface-2: #f6f0fb;
+        --ink: #332540;
+        --ink-soft: #5d4c70;
+        --line: #d9cbe9;
+        --accent: #a8324a;
+        --accent-ink: #8c2740;
+        --accent-soft: #fbe9ee;
+        --plum: #6d4c8f;
+        --plum-soft: #ece4f7;
+        --ok: #22713f;
+        --ok-bg: #e2f3e6;
+        --bad: #b3261e;
+        --bad-bg: #fbe7e4;
+        --warn-bg: #fdf3e0;
+        --shadow: 0 10px 30px rgba(63, 38, 92, .10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1c1526;
+          --bg-soft: #241b33;
+          --surface: #2a2039;
+          --surface-2: #332747;
+          --ink: #f0e9f8;
+          --ink-soft: #c9bce0;
+          --line: #4a3a63;
+          --accent: #e58aa0;
+          --accent-ink: #f0a9bc;
+          --accent-soft: #40222e;
+          --plum: #c3a6e8;
+          --plum-soft: #372a4e;
+          --ok: #7fd79b;
+          --ok-bg: #1e3a28;
+          --bad: #ff9d94;
+          --bad-bg: #452220;
+          --warn-bg: #40351c;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        font-size: 16px;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 40px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        margin: 0 -16px;
+        padding: 30px 20px 24px;
+        background: linear-gradient(160deg, var(--bg-soft), var(--bg) 78%);
+        border-bottom: 1px solid var(--line);
+      }
+      .hero .deco { position: absolute; inset: 0; pointer-events: none; opacity: .55; }
+      .hero .inner { position: relative; max-width: 880px; margin: 0 auto; }
+      .hero h1 {
+        margin: 0 0 6px;
+        font-size: clamp(1.45rem, 4.6vw, 2.1rem);
+        line-height: 1.25;
+        font-weight: 800;
+        letter-spacing: -.01em;
+      }
+      .hero .sub { margin: 0 0 12px; color: var(--ink-soft); font-size: 1.02rem; font-weight: 600; }
+      .hero .quote {
+        font-family: Georgia, "Times New Roman", serif;
+        font-style: italic;
+        margin: 0 0 14px;
+        font-size: 1.05rem;
+        color: var(--accent-ink);
+      }
+      .hero .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+      .hero .meta span {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: .85rem;
+        color: var(--ink-soft);
+      }
+
+      /* ---------- Sections ---------- */
+      section.act {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 22px 20px 24px;
+        margin-top: 22px;
+      }
+      section.act > h2 {
+        margin: 0 0 4px;
+        font-size: 1.28rem;
+        line-height: 1.35;
+        font-weight: 800;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      section.act > h2 .lo { font-size: .8rem; font-weight: 600; color: var(--plum); letter-spacing: .02em; }
+      .debai {
+        background: var(--plum-soft);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin: 10px 0 18px;
+        font-size: .97rem;
+      }
+      .debai strong { display: block; margin-bottom: 2px; color: var(--plum); font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; }
+      .debai p { margin: 0; }
+
+      h3.part-title { margin: 20px 0 10px; font-size: 1.05rem; font-weight: 700; }
+      h3.part-title:first-of-type { margin-top: 4px; }
+
+      button {
+        font: inherit;
+        cursor: pointer;
+        border-radius: 10px;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: #fff;
+        padding: 10px 20px;
+        min-height: 44px;
+        font-weight: 700;
+      }
+      @media (prefers-color-scheme: dark) { button { color: #241019; } }
+      button.ghost { background: transparent; color: var(--accent-ink); }
+      button:active { transform: translateY(1px); }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+      .score-line { margin-top: 14px; font-weight: 700; display: none; }
+      .score-line.show { display: block; }
+      .note-box {
+        display: none;
+        background: var(--warn-bg);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-top: 12px;
+        font-size: .95rem;
+      }
+      .note-box.show { display: block; }
+
+      /* ---------- HĐ4 blanks ---------- */
+      .passage { font-size: 1.04rem; line-height: 2.25; margin: 0 0 8px; }
+      .passage .ptitle { font-weight: 700; color: var(--plum); }
+      .blank { display: inline-block; vertical-align: baseline; margin: 0 2px; }
+      .blank input {
+        font: inherit;
+        width: 6.2em;
+        max-width: 42vw;
+        height: 1.55em;
+        line-height: 1.2;
+        text-align: center;
+        border: none;
+        border-bottom: 2px dashed var(--plum);
+        background: color-mix(in srgb, var(--plum) 7%, transparent);
+        border-radius: 4px 4px 0 0;
+        padding: 0 4px;
+        color: var(--ink);
+      }
+      .blank input:focus { outline: 2px solid var(--plum); outline-offset: 1px; border-bottom-color: transparent; }
+      .blank .bnum { font-size: .78rem; font-weight: 700; color: var(--plum); vertical-align: super; margin-right: 1px; }
+      .blank.ok input { border-bottom: 2px solid var(--ok); background: var(--ok-bg); }
+      .blank.bad input { border-bottom: 2px solid var(--bad); background: var(--bad-bg); }
+      .blank .fb { display: none; font-size: .85rem; line-height: 1.45; }
+      .blank .fb.show { display: block; }
+      .blank .fb .ans { font-weight: 700; }
+      .blank.ok .fb { color: var(--ok); }
+      .blank.bad .fb { color: var(--bad); }
+      .blank.bad .fb .hint { display: block; color: var(--ink-soft); font-size: .82rem; }
+
+      /* ---------- HĐ5 matching ---------- */
+      .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 600px) { .match-grid { grid-template-columns: 1fr; } }
+      .col-label { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--plum); margin: 0 0 8px; }
+      .mitem {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: var(--surface-2);
+        border: 1.5px solid var(--line);
+        color: var(--ink);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin: 0 0 8px;
+        min-height: 44px;
+        font-weight: 500;
+        font-size: .95rem;
+        line-height: 1.45;
+      }
+      .mitem .key {
+        display: inline-block;
+        min-width: 1.7em;
+        text-align: center;
+        font-weight: 800;
+        color: var(--plum);
+        background: var(--plum-soft);
+        border-radius: 6px;
+        padding: 0 4px;
+        margin-right: 7px;
+      }
+      .mitem.sel { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
+      .mitem.locked { border-color: var(--ok); background: var(--ok-bg); cursor: default; }
+      .mitem.locked .key { color: var(--ok); background: transparent; }
+      .mitem.wrong { border-color: var(--bad); background: var(--bad-bg); animation: shake .35s; }
+      .mitem .pair-tag { float: right; font-weight: 800; color: var(--ok); font-size: .85rem; }
+      @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+      @media (prefers-reduced-motion: reduce) { .mitem.wrong { animation: none; } }
+      .match-status { font-size: .92rem; color: var(--ink-soft); margin: 4px 0 0; min-height: 1.4em; }
+      .match-status .hint { color: var(--bad); font-weight: 600; }
+      .match-done {
+        display: none;
+        background: var(--ok-bg);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-top: 14px;
+        font-size: .97rem;
+      }
+      .match-done.show { display: block; }
+      .match-done strong { color: var(--ok); }
+
+      /* ---------- HĐ6 ---------- */
+      .case-box { border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-top: 16px; background: var(--surface); }
+      .case-box h3 { margin: 0 0 8px; font-size: 1.03rem; }
+      .case-box .story { margin: 0 0 8px; }
+      .case-box .asks { margin: 0 0 12px; color: var(--ink-soft); font-size: .96rem; }
+      textarea {
+        width: 100%;
+        font: inherit;
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        min-height: 120px;
+        resize: vertical;
+        background: var(--surface-2);
+        color: var(--ink);
+      }
+      textarea:focus { outline: 2px solid var(--plum); outline-offset: 1px; }
+      .model { display: none; margin-top: 14px; }
+      .model.show { display: block; }
+      .model .model-text {
+        background: var(--surface-2);
+        border-left: 4px solid var(--plum);
+        border-radius: 0 10px 10px 0;
+        padding: 12px 14px;
+        font-size: .96rem;
+      }
+      .model .model-text strong { color: var(--plum); display: block; margin-bottom: 4px; }
+      .model .model-text p { margin: 0; }
+      .rubric { margin-top: 12px; }
+      .rubric p.rubric-title { font-weight: 700; margin: 0 0 6px; font-size: .95rem; }
+      .rubric label {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 9px 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        margin-bottom: 8px;
+        cursor: pointer;
+        min-height: 44px;
+        font-size: .95rem;
+      }
+      .rubric input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+      .rubric .pts { margin-left: auto; font-weight: 800; color: var(--plum); white-space: nowrap; }
+      .case-score { font-weight: 700; margin-top: 6px; }
+      .total-score { margin-top: 16px; font-weight: 800; font-size: 1.05rem; display: none; }
+      .total-score.show { display: block; }
+
+      footer.src { margin-top: 26px; color: var(--ink-soft); font-size: .88rem; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <svg class="deco" viewBox="0 0 880 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+          <!-- Hoa anh túc tím -->
+          <g transform="translate(742,42)">
+            <ellipse cx="0" cy="-20" rx="17" ry="27" fill="#b794d6" transform="rotate(-24)"/>
+            <ellipse cx="0" cy="-20" rx="17" ry="27" fill="#c9a9e2" transform="rotate(24)"/>
+            <ellipse cx="0" cy="-14" rx="15" ry="24" fill="#a678cc" transform="rotate(72)"/>
+            <ellipse cx="0" cy="-14" rx="15" ry="24" fill="#c9a9e2" transform="rotate(-72)"/>
+            <circle cx="0" cy="0" r="9" fill="#3a2b45"/>
+            <circle cx="0" cy="-3" r="4" fill="#7a5c2e"/>
+          </g>
+          <!-- Hoa anh túc hồng -->
+          <g transform="translate(806,120) scale(.8)">
+            <ellipse cx="0" cy="-20" rx="17" ry="27" fill="#eda4bb" transform="rotate(-24)"/>
+            <ellipse cx="0" cy="-20" rx="17" ry="27" fill="#f4c3d2" transform="rotate(24)"/>
+            <ellipse cx="0" cy="-14" rx="15" ry="24" fill="#e58aa0" transform="rotate(72)"/>
+            <ellipse cx="0" cy="-14" rx="15" ry="24" fill="#f4c3d2" transform="rotate(-72)"/>
+            <circle cx="0" cy="0" r="9" fill="#3a2b45"/>
+            <circle cx="0" cy="-3" r="4" fill="#7a5c2e"/>
+          </g>
+          <!-- Hoa anh túc trắng -->
+          <g transform="translate(668,140) scale(.62)">
+            <ellipse cx="0" cy="-20" rx="17" ry="27" fill="#ffffff" transform="rotate(-24)"/>
+            <ellipse cx="0" cy="-20" rx="17" ry="27" fill="#efe7f7" transform="rotate(24)"/>
+            <ellipse cx="0" cy="-14" rx="15" ry="24" fill="#ffffff" transform="rotate(72)"/>
+            <ellipse cx="0" cy="-14" rx="15" ry="24" fill="#efe7f7" transform="rotate(-72)"/>
+            <circle cx="0" cy="0" r="9" fill="#3a2b45"/>
+            <circle cx="0" cy="-3" r="4" fill="#7a5c2e"/>
+          </g>
+          <!-- Ống nghiệm -->
+          <g transform="translate(636,26) rotate(14)" opacity=".8">
+            <rect x="-8" y="0" width="16" height="58" rx="7" fill="none" stroke="#6d4c8f" stroke-width="2.5"/>
+            <path d="M-8 34 h16 v17 a7 7 0 0 1 -14 0 z" fill="#a8324a" opacity=".55"/>
+          </g>
+          <!-- Đĩa sắc ký lớp mỏng -->
+          <g transform="translate(584,120) rotate(-8)" opacity=".8">
+            <rect x="-20" y="-30" width="40" height="60" rx="3" fill="none" stroke="#6d4c8f" stroke-width="2.5"/>
+            <circle cx="-9" cy="8" r="4" fill="#a8324a" opacity=".7"/>
+            <circle cx="2" cy="-4" r="4" fill="#6d4c8f" opacity=".7"/>
+            <circle cx="11" cy="-16" r="4" fill="#e58aa0" opacity=".8"/>
+            <line x1="-20" y1="20" x2="20" y2="20" stroke="#6d4c8f" stroke-width="1.5" stroke-dasharray="3 3"/>
+          </g>
+          <!-- Bình chiết -->
+          <g transform="translate(540,34)" opacity=".8">
+            <path d="M-5 0 h10 v12 l12 20 v10 h-34 v-10 l12 -20 z" fill="none" stroke="#6d4c8f" stroke-width="2.5"/>
+            <path d="M-17 32 h34 v10 h-34 z" fill="#b794d6" opacity=".55"/>
+            <line x1="-3" y1="42" x2="-3" y2="56" stroke="#6d4c8f" stroke-width="2.5"/>
+          </g>
+        </svg>
+        <div class="inner">
+          <h1>Hoạt động Post-test Bài 7 — Điền khuyết, Nối cột, Tự luận ngắn</h1>
+          <p class="sub">Các chất độc hữu cơ được phân lập bằng cách chiết ở môi trường kiềm (Độc chất DK1033)</p>
+          <p class="quote">“Mỗi alkaloid để lại một dấu vết — liều độc, triệu chứng và phản ứng kiểm nghiệm của riêng nó.”</p>
+          <div class="meta">
+            <span>Thời lượng: khoảng 35 phút</span>
+            <span>Mục tiêu: LO1, LO2, LO3, LO4, LO6, LO7, LO8</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================= HĐ4 ================= -->
+      <section class="act" id="hd4">
+        <h2>HĐ4 — Điền số liệu còn thiếu <span class="lo">LO1 · LO2 · LO6 · LO7 · LO8 · khoảng 10 phút</span></h2>
+        <div class="debai">
+          <strong>Đề bài</strong>
+          <p>Điền từ hoặc số còn thiếu vào 8 chỗ trống [1]–[8] trong 2 đoạn văn dưới đây. Mỗi chỗ trống chỉ có một đáp án đúng theo bài giảng.</p>
+        </div>
+
+        <p class="passage"><span class="ptitle">Đoạn A — Thành phần thuốc phiện và độc tính tương đối.</span>
+          Trong thuốc phiện, morphin chiếm
+          <span class="blank" data-blank="1"><span class="bnum">[1]</span><input type="text" inputmode="text" autocomplete="off" aria-label="Chỗ trống 1"><span class="fb"></span></span>,
+          codein chiếm
+          <span class="blank" data-blank="2"><span class="bnum">[2]</span><input type="text" inputmode="text" autocomplete="off" aria-label="Chỗ trống 2"><span class="fb"></span></span>;
+          lấy độc tính của morphin làm chuẩn bằng 1 thì heroin mạnh gấp
+          <span class="blank" data-blank="3"><span class="bnum">[3]</span><input type="text" inputmode="decimal" autocomplete="off" aria-label="Chỗ trống 3"><span class="fb"></span></span>
+          lần và codein bằng
+          <span class="blank" data-blank="4"><span class="bnum">[4]</span><input type="text" inputmode="decimal" autocomplete="off" aria-label="Chỗ trống 4"><span class="fb"></span></span>
+          lần; thuốc phiện y tế có hàm lượng morphin từ
+          <span class="blank" data-blank="5"><span class="bnum">[5]</span><input type="text" inputmode="text" autocomplete="off" aria-label="Chỗ trống 5"><span class="fb"></span></span>.
+        </p>
+
+        <p class="passage"><span class="ptitle">Đoạn B — Liều độc của các chất.</span>
+          Liều gây độc của aconitin ở người lớn là
+          <span class="blank" data-blank="6"><span class="bnum">[6]</span><input type="text" inputmode="text" autocomplete="off" aria-label="Chỗ trống 6"><span class="fb"></span></span>,
+          liều độc của atropin khoảng
+          <span class="blank" data-blank="7"><span class="bnum">[7]</span><input type="text" inputmode="text" autocomplete="off" aria-label="Chỗ trống 7"><span class="fb"></span></span>,
+          liều chết của cocain cho người lớn khoảng
+          <span class="blank" data-blank="8"><span class="bnum">[8]</span><input type="text" inputmode="text" autocomplete="off" aria-label="Chỗ trống 8"><span class="fb"></span></span>.
+        </p>
+
+        <div class="btn-row">
+          <button type="button" id="hd4-grade">Chấm điểm</button>
+          <button type="button" id="hd4-reset" class="ghost">Làm lại</button>
+        </div>
+        <p class="score-line" id="hd4-score" role="status"></p>
+        <div class="note-box" id="hd4-note">Lưu ý hay nhầm: hàm lượng morphin 4–21% là khoảng rộng nhất trong các alkaloid của thuốc phiện; độc tính tương đối lấy morphin làm chuẩn bằng 1 (heroin 5, codein 0,25); ba liều độc 2–3 mg (aconitin), 100 mg (atropin), 0,5 g (cocain) — học theo cặp “chất độc – liều độc”, chú ý đổi đơn vị mg/g khi so sánh.</div>
+      </section>
+
+      <!-- ================= HĐ5 ================= -->
+      <section class="act" id="hd5">
+        <h2>HĐ5 — Nối đúng cặp <span class="lo">LO2 · LO4 · LO6 · LO7 · LO8 · khoảng 10 phút</span></h2>
+        <div class="debai">
+          <strong>Đề bài</strong>
+          <p>Chạm vào một ý ở Cột A rồi chạm vào ý đúng ở Cột B để nối. Mỗi phần có 8 ý ở Cột B nhưng chỉ 6 ý được dùng đến — 2 ý còn lại là “bẫy”, đều là nội dung thật trong bài giảng nhưng thuộc đối tượng khác.</p>
+        </div>
+
+        <h3 class="part-title">Phần A — Nối triệu chứng với nhóm chất độc</h3>
+        <div class="match-grid" id="matchA"></div>
+        <p class="match-status" id="statusA" role="status"></p>
+
+        <h3 class="part-title">Phần B — Nối tình huống ngộ độc với xử trí</h3>
+        <div class="match-grid" id="matchB"></div>
+        <p class="match-status" id="statusB" role="status"></p>
+
+        <div class="match-done" id="hd5-done">
+          <strong>Bạn đã nối đúng 12/12 cặp.</strong><br>
+          Mẹo học: mỗi triệu chứng chỉ đúng với đúng nhóm chất độc của nó — học thuộc theo cặp “triệu chứng – chất độc”, và mỗi tình huống ngộ độc chỉ đúng với đúng xử trí của nó.
+        </div>
+      </section>
+
+      <!-- ================= HĐ6 ================= -->
+      <section class="act" id="hd6">
+        <h2>HĐ6 — Ca trực cấp cứu: viết phương án <span class="lo">LO3 · LO4 · khoảng 15 phút</span></h2>
+        <div class="debai">
+          <strong>Đề bài</strong>
+          <p>Viết phương án (3–5 câu cho mỗi tình huống) thay vì chọn phương án có sẵn. Tình huống đều là giả định, không phải ca bệnh thật. Hai tình huống này khác với 3 tình huống đã dùng trong HĐ3 (ngộ độc morphin, uống nhầm rễ phụ tử, ăn quả Cà độc dược).</p>
+        </div>
+
+        <div class="case-box" data-case="1">
+          <h3>Tình huống 1 — Hội chứng thiếu thuốc</h3>
+          <p class="story">Một người dùng heroin, sau liều cuối cùng 10 giờ xuất hiện chảy nước mũi, nước mắt, mồ hôi, ngứa, run.</p>
+          <p class="asks">Hãy viết phương án (3–5 câu), trả lời: (a) đây là hội chứng gì; (b) diễn tiến tiếp theo ra sao (triệu chứng nặng dần, đạt đỉnh khi nào, biểu hiện ở đỉnh); (c) nêu hai nguyên tắc cai nghiện opioid và ví dụ thuốc cho từng nguyên tắc.</p>
+          <textarea aria-label="Bài viết tình huống 1" placeholder="Viết phương án của bạn tại đây (3–5 câu)…"></textarea>
+          <div class="model">
+            <div class="model-text">
+              <strong>Đáp án mẫu</strong>
+              <p>Đây là hội chứng thiếu thuốc — triệu chứng sớm xuất hiện từ 8–12 giờ sau liều cuối cùng, giống như cúm (chảy nước mũi, nước mắt, mồ hôi, ngứa, run). Diễn tiến: triệu chứng tăng nặng theo thời gian và xuất hiện triệu chứng mới (chán ăn, đồng tử giãn, chân lông dựng đứng, nổi da gà); đạt đỉnh sau 48–72 giờ với nhịp tim nhanh, huyết áp tăng, nôn mửa, tiêu chảy, toát mồ hôi nhiều, đau xương rồi liệt co cứng tay chân. Cai nghiện theo hai nguyên tắc: dùng chất gây nghiện cùng nhóm nhưng độc tính thấp hơn, tác dụng kéo dài hơn (methadon); dùng chất đối kháng với tác dụng dược lý của opioid (nalorphin, naloxon, naltrexon — naltrexon chống được tác dụng gây sảng khoái nên hiện nay được sử dụng nhiều).</p>
+            </div>
+            <div class="rubric">
+              <p class="rubric-title">Tự chấm theo 3 tiêu chí (tối đa 10 điểm):</p>
+              <label><input type="checkbox" data-pts="3"><span>Nhận diện đúng đây là hội chứng thiếu thuốc, với triệu chứng sớm 8–12 giờ sau liều cuối.</span><span class="pts">3 điểm</span></label>
+              <label><input type="checkbox" data-pts="4"><span>Nêu đúng diễn tiến: triệu chứng nặng dần, thêm triệu chứng mới và đạt đỉnh sau 48–72 giờ với biểu hiện ở đỉnh.</span><span class="pts">4 điểm</span></label>
+              <label><input type="checkbox" data-pts="3"><span>Nêu đúng hai nguyên tắc cai nghiện kèm ví dụ thuốc, có căn cứ từ bài giảng và diễn đạt rõ ràng.</span><span class="pts">3 điểm</span></label>
+            </div>
+            <p class="case-score">Điểm tự chấm tình huống 1: <span class="cs-val">0</span>/10</p>
+          </div>
+        </div>
+
+        <div class="case-box" data-case="2">
+          <h3>Tình huống 2 — Định lượng morphin trong nước tiểu</h3>
+          <p class="story">Mẫu nước tiểu của một người nghi dùng heroin 3 ngày trước được gửi đến phòng xét nghiệm để định lượng morphin; yêu cầu phương pháp đặc hiệu với độ nhạy khoảng 10 µg.</p>
+          <p class="asks">Hãy viết phương án (3–5 câu), trả lời: (a) chọn mẫu nào và vì sao; (b) chọn phương pháp định lượng nào, nêu nguyên tắc và số liệu; (c) vì sao không chọn phương pháp chiết đo quang.</p>
+          <textarea aria-label="Bài viết tình huống 2" placeholder="Viết phương án của bạn tại đây (3–5 câu)…"></textarea>
+          <div class="model">
+            <div class="model-text">
+              <strong>Đáp án mẫu</strong>
+              <p>Chọn mẫu nước tiểu vì nước tiểu được coi là mẫu thử tốt nhất để xác định morphin trong cơ thể; vết morphin lưu lại trong nước tiểu từ 2–4 ngày sau khi sử dụng nên sau 3 ngày vẫn tìm thấy; trong nước tiểu, morphin ở dạng tự do khoảng 50%, còn lại là dạng kết hợp với acid glucuronic. Chọn phương pháp so màu: nhóm phenol của morphin cho phẩm màu azoic với acid sulfanilic và natri nitrit (màu hồng); nitroso hóa bằng NaNO<sub>2</sub> trong HCl tạo nitrosomorphin, kiềm hóa bằng NH<sub>4</sub>OH chuyển sang dạng hỗ biến quinonimin màu hồng; đo độ hấp thu ở 445 nm; độ nhạy khoảng 10 µg, đặc hiệu cho morphin. Không chọn phương pháp chiết đo quang vì tuy độ nhạy cao đến 0,5 µg (với benzen) nhưng không đặc hiệu — tạo cặp ion với cả morphin, codein, heroin, methadon ở pH tối ưu khoảng 5.</p>
+            </div>
+            <div class="rubric">
+              <p class="rubric-title">Tự chấm theo 3 tiêu chí (tối đa 10 điểm):</p>
+              <label><input type="checkbox" data-pts="3"><span>Chọn đúng mẫu nước tiểu và nêu đúng lý do (mẫu thử tốt nhất; morphin lưu 2–4 ngày; khoảng 50% dạng tự do).</span><span class="pts">3 điểm</span></label>
+              <label><input type="checkbox" data-pts="4"><span>Chọn đúng phương pháp so màu, nêu đúng nguyên tắc, bước sóng 445 nm và độ nhạy khoảng 10 µg.</span><span class="pts">4 điểm</span></label>
+              <label><input type="checkbox" data-pts="3"><span>Giải thích đúng vì sao không chọn phương pháp chiết đo quang (không đặc hiệu), có căn cứ từ bài giảng và diễn đạt rõ ràng.</span><span class="pts">3 điểm</span></label>
+            </div>
+            <p class="case-score">Điểm tự chấm tình huống 2: <span class="cs-val">0</span>/10</p>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="hd6-reveal">Xem đáp án mẫu và tự chấm</button>
+        </div>
+        <p class="total-score" id="hd6-total" role="status">Tổng điểm tự chấm HĐ6: <span id="hd6-total-val">0</span>/20</p>
+      </section>
+
+      <footer class="src">Nguồn: Nguyễn Thị Thu Hạnh (2026), Bài giảng Độc chất học, Chương 7.</footer>
+    </div>
+
+    <script>
+      /* ================= HĐ4 ================= */
+      (function () {
+        function norm(s) {
+          return String(s).toLowerCase().trim()
+            .replace(/\s+/g, "")
+            .replace(/[–—−~]/g, "-")
+            .replace(/(\d)\.(\d)/g, "$1,$2");
+        }
+        var ANSWERS = {
+          "1": { accept: ["4-21%", "4%-21%", "4-21", "4 đến 21%"], show: "4–21%", hint: "Học lại mục 7.1.1 — thành phần của thuốc phiện." },
+          "2": { accept: ["0,7-3%", "0,7%-3%", "0,7-3", "0,7 đến 3%"], show: "0,7–3%", hint: "Học lại mục 7.1.1 — thành phần của thuốc phiện." },
+          "3": { accept: ["5", "5 lần"], show: "5", hint: "Học lại mục 7.1.2 — độc tính tương đối, lấy morphin làm chuẩn bằng 1." },
+          "4": { accept: ["0,25", "0.25"], show: "0,25", hint: "Học lại mục 7.1.2 — độc tính tương đối, lấy morphin làm chuẩn bằng 1." },
+          "5": { accept: ["9,5-10,5%", "9,5%-10,5%", "9,5-10,5"], show: "9,5–10,5%", hint: "Học lại mục 7.1.1 — thuốc phiện y tế." },
+          "6": { accept: ["2-3 mg", "2–3 mg", "2-3", "2-3mg"], show: "2–3 mg", hint: "Học lại mục 7.5 — aconitin." },
+          "7": { accept: ["100 mg", "100", "100mg"], show: "100 mg", hint: "Học lại mục 7.4 — atropin." },
+          "8": { accept: ["0,5 g", "0.5 g", "0,5g", "500 mg", "500mg"], show: "0,5 g", hint: "Học lại mục 7.3 — cocain." }
+        };
+        Object.keys(ANSWERS).forEach(function (k) {
+          ANSWERS[k].set = ANSWERS[k].accept.map(norm);
+        });
+        var scoreEl = document.getElementById("hd4-score");
+        var noteEl = document.getElementById("hd4-note");
+        document.getElementById("hd4-grade").addEventListener("click", function () {
+          var score = 0;
+          document.querySelectorAll("#hd4 .blank").forEach(function (b) {
+            var info = ANSWERS[b.getAttribute("data-blank")];
+            var input = b.querySelector("input");
+            var fb = b.querySelector(".fb");
+            var ok = info.set.indexOf(norm(input.value)) !== -1 && input.value.trim() !== "";
+            b.classList.toggle("ok", ok);
+            b.classList.toggle("bad", !ok);
+            if (ok) {
+              score++;
+              fb.innerHTML = "✓ Đúng. Đáp án: <span class=\"ans\"></span>";
+            } else {
+              fb.innerHTML = "✗ Chưa đúng. Đáp án đúng: <span class=\"ans\"></span><span class=\"hint\"></span>";
+              fb.querySelector(".hint").textContent = info.hint;
+            }
+            fb.querySelector(".ans").textContent = info.show;
+            fb.classList.add("show");
+          });
+          scoreEl.textContent = "Kết quả HĐ4: bạn đúng " + score + "/8 chỗ trống (" + score + " điểm).";
+          scoreEl.classList.add("show");
+          noteEl.classList.add("show");
+        });
+        document.getElementById("hd4-reset").addEventListener("click", function () {
+          document.querySelectorAll("#hd4 .blank").forEach(function (b) {
+            b.classList.remove("ok", "bad");
+            b.querySelector("input").value = "";
+            var fb = b.querySelector(".fb");
+            fb.classList.remove("show");
+            fb.innerHTML = "";
+          });
+          scoreEl.classList.remove("show");
+          scoreEl.textContent = "";
+          noteEl.classList.remove("show");
+        });
+      })();
+
+      /* ================= HĐ5 ================= */
+      (function () {
+        var PARTS = {
+          A: {
+            grid: "matchA", status: "statusA",
+            aItems: [
+              { id: "a1", text: "Co đồng tử, ức chế hô hấp, hạ thân nhiệt", to: "a", hint: "Gợi ý: bộ ba này thuộc phần tác động dược lý của opioid — xem lại mục 7.1." },
+              { id: "a2", text: "Giãn đồng tử, tim đập nhanh, tăng huyết áp, nhịp thở tăng", to: "b", hint: "Gợi ý: đây là biểu hiện kích thích thần kinh trung ương và giao cảm — xem lại mục 7.2–7.3." },
+              { id: "a3", text: "Niêm mạc khô, không nuốt được, không nói được; hoang tưởng, ảo giác", to: "c", hint: "Gợi ý: niêm mạc khô kèm rối loạn tâm thần là dấu hiệu điển hình của atropin — xem lại mục 7.4." },
+              { id: "a4", text: "Kim châm ở lưỡi lan ra họng, mặt; kiến bò ở tay, ngón chân", to: "d", hint: "Gợi ý: cảm giác kim châm và kiến bò là triệu chứng thần kinh đặc trưng của aconitin — xem lại mục 7.5." },
+              { id: "a5", text: "Chảy nước mũi, nước mắt, mồ hôi, ngứa, run (sau liều cuối 8–12 giờ)", to: "e", hint: "Gợi ý: các triệu chứng này xuất hiện sau liều cuối 8–12 giờ, khi cơ thể thiếu thuốc — xem lại mục 7.1." },
+              { id: "a6", text: "Buồn nôn, nôn, ngủ say, mất phản xạ mắt, nuốt", to: "f", hint: "Gợi ý: đây là biểu hiện của ngộ độc cấp, khác với tác động dược lý thông thường của opioid — xem lại mục 7.1." }
+            ],
+            bItems: [
+              { key: "d", text: "Aconitin" },
+              { key: "a", text: "Opioid (tác động dược lý)" },
+              { key: "g", text: "Thuốc phiện y tế (hàm lượng morphin 9,5–10,5%)" },
+              { key: "c", text: "Atropin" },
+              { key: "f", text: "Ngộ độc cấp opioid" },
+              { key: "h", text: "Methadon (tác dụng kéo dài 8–12 giờ)" },
+              { key: "b", text: "Chất kích thích (cocain, amphetamin)" },
+              { key: "e", text: "Hội chứng thiếu thuốc opioid" }
+            ]
+          },
+          B: {
+            grid: "matchB", status: "statusB",
+            aItems: [
+              { id: "b1", text: "Ngộ độc cấp morphin liều cao", to: "a", hint: "Gợi ý: xử trí ngộ độc cấp morphin dùng than hoạt hoặc tannin, uống KMnO₄ 2% — xem lại mục 7.1." },
+              { id: "b2", text: "Ngộ độc atropin", to: "b", hint: "Gợi ý: ngộ độc atropin rửa dạ dày bằng tannin 4% hoặc lugol, kèm barbiturat hay cloral hydrat — xem lại mục 7.4." },
+              { id: "b3", text: "Ngộ độc aconitin", to: "c", hint: "Gợi ý: ngộ độc aconitin dùng lugol, tannin, sưởi ấm và điều trị triệu chứng — xem lại mục 7.5." },
+              { id: "b4", text: "Ngộ độc amphetamin liều cao", to: "d", hint: "Gợi ý: ngộ độc amphetamin liều cao dùng barbiturat tác dụng kéo dài, theo dõi tim và huyết áp — xem lại mục 7.2." },
+              { id: "b5", text: "Cai nghiện opioid bằng chất cùng nhóm", to: "e", hint: "Gợi ý: nguyên tắc này dùng methadon giảm liều từ từ — xem lại mục 7.1." },
+              { id: "b6", text: "Cai nghiện opioid bằng chất đối kháng", to: "f", hint: "Gợi ý: nguyên tắc này dùng chất đối kháng opioid như naloxon hoặc naltrexon — xem lại mục 7.1." }
+            ],
+            bItems: [
+              { key: "c", text: "Dung dịch lugol, tannin, sưởi ấm, điều trị triệu chứng" },
+              { key: "f", text: "Naloxon hoặc naltrexon (chất đối kháng opioid)" },
+              { key: "a", text: "Than hoạt hoặc tannin, uống KMnO₄ 2%" },
+              { key: "h", text: "Nhỏ 1 giọt cocain 2% lên lưỡi, sau vài phút có cảm giác tê" },
+              { key: "d", text: "Barbiturat tác dụng kéo dài; theo dõi tim và huyết áp" },
+              { key: "b", text: "Rửa dạ dày với dung dịch tannin 4% hoặc lugol; barbiturat hay cloral hydrat" },
+              { key: "g", text: "Sắc ký lớp mỏng với hệ dung môi ethanol – dioxin – benzen – aminohydroxyd (5:40:50:5)" },
+              { key: "e", text: "Methadon, giảm liều từ từ 15–20 mg/ngày trong 15–20 ngày" }
+            ]
+          }
+        };
+        var doneCount = { A: 0, B: 0 };
+
+        function checkAllDone() {
+          if (doneCount.A === 6 && doneCount.B === 6) {
+            document.getElementById("hd5-done").classList.add("show");
+          }
+        }
+
+        Object.keys(PARTS).forEach(function (pk) {
+          var part = PARTS[pk];
+          var grid = document.getElementById(part.grid);
+          var status = document.getElementById(part.status);
+          var sel = null; /* {side:'A'|'B', id} */
+          var lockedA = {}, lockedB = {};
+
+          var colA = document.createElement("div");
+          var colB = document.createElement("div");
+          colA.innerHTML = "<p class=\"col-label\">Cột A</p>";
+          colB.innerHTML = "<p class=\"col-label\">Cột B</p>";
+
+          var aBtns = {}, bBtns = {};
+          part.aItems.forEach(function (it, i) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "mitem";
+            btn.innerHTML = "<span class=\"key\">" + (i + 1) + "</span>";
+            btn.appendChild(document.createTextNode(it.text));
+            btn.addEventListener("click", function () { onPick("A", it.id); });
+            colA.appendChild(btn);
+            aBtns[it.id] = btn;
+          });
+          part.bItems.forEach(function (it) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "mitem";
+            btn.innerHTML = "<span class=\"key\">" + it.key + "</span>";
+            btn.appendChild(document.createTextNode(it.text));
+            btn.addEventListener("click", function () { onPick("B", it.key); });
+            colB.appendChild(btn);
+            bBtns[it.key] = btn;
+          });
+          grid.appendChild(colA);
+          grid.appendChild(colB);
+          updateStatus("");
+
+          function updateStatus(hintHtml) {
+            status.innerHTML = "Đã nối đúng " + doneCount[pk] + "/6 cặp." + (hintHtml ? " <span class=\"hint\">" + hintHtml + "</span>" : "");
+          }
+          function clearSel() {
+            Object.keys(aBtns).forEach(function (k) { aBtns[k].classList.remove("sel"); });
+            Object.keys(bBtns).forEach(function (k) { bBtns[k].classList.remove("sel"); });
+            sel = null;
+          }
+          function onPick(side, id) {
+            if (side === "A" && lockedA[id]) return;
+            if (side === "B" && lockedB[id]) return;
+            if (!sel) {
+              sel = { side: side, id: id };
+              (side === "A" ? aBtns[id] : bBtns[id]).classList.add("sel");
+              return;
+            }
+            if (sel.side === side) {
+              clearSel();
+              sel = { side: side, id: id };
+              (side === "A" ? aBtns[id] : bBtns[id]).classList.add("sel");
+              return;
+            }
+            var aId = side === "A" ? id : sel.id;
+            var bKey = side === "B" ? id : sel.id;
+            var item = null;
+            part.aItems.forEach(function (it) { if (it.id === aId) item = it; });
+            clearSel();
+            if (item.to === bKey) {
+              lockedA[aId] = true; lockedB[bKey] = true;
+              aBtns[aId].classList.add("locked");
+              bBtns[bKey].classList.add("locked");
+              var tag = document.createElement("span");
+              tag.className = "pair-tag";
+              tag.textContent = "✓ " + bKey;
+              aBtns[aId].appendChild(tag);
+              var tag2 = document.createElement("span");
+              tag2.className = "pair-tag";
+              tag2.textContent = "✓";
+              bBtns[bKey].appendChild(tag2);
+              doneCount[pk]++;
+              updateStatus("");
+              checkAllDone();
+            } else {
+              aBtns[aId].classList.add("wrong");
+              bBtns[bKey].classList.add("wrong");
+              updateStatus(item.hint);
+              setTimeout(function () {
+                aBtns[aId].classList.remove("wrong");
+                bBtns[bKey].classList.remove("wrong");
+              }, 1400);
+            }
+          }
+        });
+      })();
+
+      /* ================= HĐ6 ================= */
+      (function () {
+        var revealed = false;
+        document.getElementById("hd6-reveal").addEventListener("click", function () {
+          revealed = !revealed;
+          document.querySelectorAll("#hd6 .model").forEach(function (m) {
+            m.classList.toggle("show", revealed);
+          });
+          document.getElementById("hd6-total").classList.toggle("show", revealed);
+          this.textContent = revealed ? "Ẩn đáp án mẫu" : "Xem đáp án mẫu và tự chấm";
+        });
+        function refreshScores() {
+          var total = 0;
+          document.querySelectorAll("#hd6 .case-box").forEach(function (box) {
+            var s = 0;
+            box.querySelectorAll("input[type=checkbox]").forEach(function (cb) {
+              if (cb.checked) s += parseInt(cb.getAttribute("data-pts"), 10);
+            });
+            box.querySelector(".cs-val").textContent = s;
+            total += s;
+          });
+          document.getElementById("hd6-total-val").textContent = total;
+        }
+        document.querySelectorAll("#hd6 input[type=checkbox]").forEach(function (cb) {
+          cb.addEventListener("change", refreshScores);
+        });
+      })();
+    </script>
+  </body>
+</html>
